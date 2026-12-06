@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bridge Collective | A classroom for every child</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-frame">
+    <header class="site-header">
+      <a href="#" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Bridge Collective</span>
+      </a>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Open navigation menu"
+      >
+        <img class="menu-icon" src="assets/images/icon-menu.svg" alt="" />
+      </button>
+
+      <nav id="primary-nav" class="primary-nav" hidden>
+        <ul>
+          <li><a href="#mission">About</a></li>
+          <li><a href="#impact">Our Work</a></li>
+          <li><a href="#impact">Partners</a></li>
+          <li><a href="#footer">Annual Report</a></li>
+          <li><a href="#footer">Donate</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="hero-grid" id="mission">
+      <section class="hero-copy">
+        <h1 class="split-headline">
+          <span>A classroom<span class="mobile-inline"> for</span></span>
+          <span><span class="desktop-inline">for </span>every child.</span>
+        </h1>
+        <p class="hero-desc">
+          We fund the schools, train the teachers, and measure what works — so every child we reach today becomes a graduate tomorrow.
+        </p>
+      </section>
+
+      <section class="stats-grid" id="impact" aria-label="Impact statistics">
+        <article class="stat-card">
+          <div class="stat-top">
+            <img class="stat-icon" src="assets/images/icon-sparkle.svg" alt="" />
+            <span class="stat-number" data-target="2.4" data-suffix="M" data-decimals="1">2.4M</span>
+          </div>
+          <div class="stat-bottom">
+            <h2 class="stat-title">Students reached</h2>
+            <p class="stat-sub">Across 31 countries since 2011.</p>
+          </div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <img class="stat-icon" src="assets/images/icon-plus.svg" alt="" />
+            <span class="stat-number" data-target="1284" data-comma="true">1,284</span>
+          </div>
+          <div class="stat-bottom">
+            <h2 class="stat-title">Schools partnered</h2>
+            <p class="stat-sub">In 14 countries, from Kenya to Guatemala.</p>
+          </div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <img class="stat-icon" src="assets/images/icon-arrow-right.svg" alt="" />
+            <span class="stat-number" data-target="38" data-suffix="K">38K</span>
+          </div>
+          <div class="stat-bottom">
+            <h2 class="stat-title">Teachers trained</h2>
+            <p class="stat-sub">Equipped with modern tools and methodology.</p>
+          </div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <img class="stat-icon" src="assets/images/icon-trending-up.svg" alt="" />
+            <span class="stat-number" data-target="3.1" data-suffix="×" data-decimals="1">3.1×</span>
+          </div>
+          <div class="stat-bottom">
+            <h2 class="stat-title">Graduation lift</h2>
+            <p class="stat-sub">Partner schools outperform national averages 3×.</p>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="footer">
+      <span>© 2026 Bridge Collective</span>
+      <span>Registered charity 12345678</span>
+    </footer>
+  </div>
+
+  <script>
+    const menuBtn = document.querySelector('.menu-toggle');
+    const menuIcon = menuBtn.querySelector('.menu-icon');
+    const nav = document.getElementById('primary-nav');
+    const pageFrame = document.querySelector('.page-frame');
+    const statsGrid = document.getElementById('impact');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function setMenuOpen(open) {
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+      menuIcon.src = open ? 'assets/images/icon-close.svg' : 'assets/images/icon-menu.svg';
+      nav.hidden = !open;
+      pageFrame.classList.toggle('menu-open', open);
+    }
+
+    menuBtn.addEventListener('click', () => {
+      const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+      setMenuOpen(!expanded);
+    });
+
+    nav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        setMenuOpen(false);
+        requestAnimationFrame(() => menuBtn.focus());
+      });
+    });
+
+    pageFrame.addEventListener('click', (event) => {
+      if (event.target === pageFrame && menuBtn.getAttribute('aria-expanded') === 'true') {
+        setMenuOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') {
+        setMenuOpen(false);
+        menuBtn.focus();
+      }
+    });
+
+    function formatStat(val, { prefix = '', suffix = '', decimals = 0, comma = false }) {
+      const num = decimals > 0 ? val.toFixed(decimals) : String(Math.round(val));
+      const formattedNum = comma ? Number(num).toLocaleString('en-US') : num;
+      return `${prefix}${formattedNum}${suffix}`;
+    }
+
+    function animateStats() {
+      statsGrid.querySelectorAll('.stat-number').forEach((el) => {
+        const target = Number(el.dataset.target || 0);
+        const opts = {
+          prefix: el.dataset.prefix || '',
+          suffix: el.dataset.suffix || '',
+          decimals: Number(el.dataset.decimals || 0),
+          comma: el.dataset.comma === 'true'
+        };
+
+        if (reducedMotion.matches) {
+          el.textContent = formatStat(target, opts);
+          return;
+        }
+
+        const duration = 800;
+        const start = performance.now();
+
+        function tick(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = formatStat(target * eased, opts);
+          if (progress < 1) requestAnimationFrame(tick);
+        }
+
+        el.textContent = formatStat(0, opts);
+        requestAnimationFrame(tick);
+      });
+    }
+
+    async function loadStats() {
+      if (window.location.protocol === 'file:') {
+        animateStats();
+        return;
+      }
+
+      try {
+        const res = await fetch('./stats.json');
+        if (!res.ok) throw new Error();
+        const items = await res.json();
+
+        statsGrid.innerHTML = items.map((item) => `
+          <article class="stat-card">
+            <div class="stat-top">
+              <img class="stat-icon" src="assets/images/${item.icon}" alt="" />
+              <span
+                class="stat-number"
+                data-target="${item.target}"
+                data-prefix="${item.prefix || ''}"
+                data-suffix="${item.suffix || ''}"
+                data-decimals="${item.decimals || 0}"
+                data-comma="${Boolean(item.comma)}"
+              >0</span>
+            </div>
+            <div class="stat-bottom">
+              <h2 class="stat-title">${item.label}</h2>
+              <p class="stat-sub">${item.sublabel || ''}</p>
+            </div>
+          </article>
+        `).join('');
+      } catch (error) {
+        console.warn('Unable to load stats.json; using the built-in statistics.', error);
+      }
+      animateStats();
+    }
+
+    loadStats();
+  </script>
+</body>
+</html>

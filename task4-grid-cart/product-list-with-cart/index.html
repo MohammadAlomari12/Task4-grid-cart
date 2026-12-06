@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fcf8f5" />
+  <title>Desserts | Sweet Cart</title>
+  <link rel="icon" href="assets/images/favicon-32x32.png" type="image/png" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <div class="shop-layout">
+      <section class="products-section" aria-labelledby="products-heading">
+        <h1 class="page-title" id="products-heading">Desserts</h1>
+        <div class="products-grid" id="products-grid"></div>
+      </section>
+
+      <aside class="cart-panel" aria-labelledby="cart-heading">
+        <h2 id="cart-heading">Your Cart <span class="cart-count" id="cart-count">(0)</span></h2>
+        <div class="cart-content" id="cart-content"></div>
+      </aside>
+    </div>
+
+    <p class="visually-hidden" id="cart-status" aria-live="polite" aria-atomic="true"></p>
+  </main>
+
+  <dialog class="order-dialog" id="order-dialog" aria-labelledby="confirmation-title">
+    <div class="dialog-content">
+      <img class="confirmation-mark" src="assets/images/icon-order-confirmed.svg" alt="" />
+      <h2 id="confirmation-title" tabindex="-1">Order Confirmed</h2>
+      <p class="confirmation-copy">We hope you enjoy your food!</p>
+      <div class="order-summary" id="order-summary"></div>
+      <button class="primary-button" id="start-new-order" type="button">Start New Order</button>
+    </div>
+  </dialog>
+</body>
+</html>

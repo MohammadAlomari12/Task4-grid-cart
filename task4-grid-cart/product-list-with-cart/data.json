@@ -1,0 +1,75 @@
+[
+  {
+    "id": "waffle",
+    "category": "Waffle",
+    "name": "Waffle with Berries",
+    "price": 6.5,
+    "art": "🧇",
+    "tone": "berry"
+  },
+  {
+    "id": "creme-brulee",
+    "category": "Crème Brûlée",
+    "name": "Vanilla Bean Crème Brûlée",
+    "price": 7,
+    "art": "🍮",
+    "tone": "custard"
+  },
+  {
+    "id": "macaron",
+    "category": "Macaron",
+    "name": "Macaron Mix of Five",
+    "price": 8,
+    "art": "🍬",
+    "tone": "macaron"
+  },
+  {
+    "id": "tiramisu",
+    "category": "Tiramisu",
+    "name": "Classic Tiramisu",
+    "price": 5.5,
+    "art": "🍰",
+    "tone": "coffee"
+  },
+  {
+    "id": "baklava",
+    "category": "Baklava",
+    "name": "Pistachio Baklava",
+    "price": 4,
+    "art": "🥮",
+    "tone": "pistachio"
+  },
+  {
+    "id": "pie",
+    "imageId": "meringue",
+    "category": "Pie",
+    "name": "Lemon Meringue Pie",
+    "price": 5,
+    "art": "🍋",
+    "tone": "lemon"
+  },
+  {
+    "id": "cake",
+    "category": "Cake",
+    "name": "Red Velvet Cake",
+    "price": 4.5,
+    "art": "🎂",
+    "tone": "velvet"
+  },
+  {
+    "id": "brownie",
+    "category": "Brownie",
+    "name": "Salted Caramel Brownie",
+    "price": 5.5,
+    "art": "🍫",
+    "tone": "chocolate"
+  },
+  {
+    "id": "panna-cotta",
+    "category": "Panna Cotta",
+    "name": "Vanilla Panna Cotta",
+    "price": 6.5,
+    "art": "🍨",
+    "tone": "vanilla"
+  }
+]
